@@ -1,0 +1,52 @@
+name: stock-management
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: stock-management-backend
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: Data Source=/data/stock-management.db
+      ASPNETCORE_URLS: http://+:8080
+    ports:
+      - "${BACKEND_PORT:-5090}:8080"
+    volumes:
+      - type: bind
+        source: ./backend/StockManagement.Api/Data
+        target: /data
+    networks:
+      - stock-management-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: stock-management-frontend
+    depends_on:
+      - backend
+    ports:
+      - "${FRONTEND_PORT:-4173}:80"
+    networks:
+      - stock-management-network
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: stock-management-ngrok
+    restart: unless-stopped
+    depends_on:
+      - frontend
+    command: http frontend:80
+    env-file:
+      - ./.env/ngrok.env
+
+    ports:
+      - "4040:4040"
+    networks:
+      - stock-management-network
+
+networks:
+  stock-management-network:
+    name: stock-management-network
+    driver: bridge

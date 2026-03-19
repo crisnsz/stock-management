@@ -1,0 +1,43 @@
+.dotnet/
+.tools/
+.vs/
+.idea/
+
+# .NET build output
+**/bin/
+**/obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Frontend dependencies and build output
+**/node_modules/
+**/dist/
+
+# Local environment files
+.env/
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Runtime data and local databases
+database/
+*.db
+*.sqlite
+*.sqlite3
+/StockManagement.Api/
+!backend/StockManagement.Api/Data/
+!backend/StockManagement.Api/Data/*.db
+!backend/StockManagement.Api/Data/*.sqlite
+!backend/StockManagement.Api/Data/*.sqlite3
+
+# Logs and temporary artifacts
+*.log
+*.err
+*.zip
+
+# OS-generated files
+Thumbs.db
+.DS_Store

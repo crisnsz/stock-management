@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 36 52% 97%;
+  --foreground: 196 42% 14%;
+  --card: 0 0% 100%;
+  --card-foreground: 196 42% 14%;
+  --primary: 182 66% 34%;
+  --primary-foreground: 44 64% 97%;
+  --secondary: 37 54% 90%;
+  --secondary-foreground: 196 42% 18%;
+  --muted: 37 38% 92%;
+  --muted-foreground: 195 15% 42%;
+  --accent: 19 83% 56%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 73% 52%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 34 26% 82%;
+  --input: 34 26% 82%;
+  --ring: 182 66% 34%;
+  --radius: 1rem;
+}
+
+* {
+  @apply border-border;
+}
+
+body {
+  @apply min-h-screen bg-background text-foreground antialiased;
+  background-image: radial-gradient(circle at top right, rgba(17, 184, 166, 0.15), transparent 22%), radial-gradient(circle at bottom left, rgba(249, 115, 22, 0.16), transparent 20%);
+}
+
+#root {
+  @apply min-h-screen;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-3xl border border-border/70 bg-card/90 shadow-soft backdrop-blur-sm;
+  }
+
+  .page-title {
+    @apply text-3xl font-semibold tracking-tight text-foreground;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-foreground;
+  }
+
+  .table-cell-muted {
+    @apply text-sm text-muted-foreground;
+  }
+}
